@@ -4,7 +4,7 @@ def calculate_radial_profile(power_spectrum):
     """
     
     2Dパワースペクトルから動径プロファイル（1D）を計算する関数。
-    中心からの各半径の円周上におけるパワーの平均値を返します。
+    中心からの各半径の円周上におけるパワーの平均値を返す。
 
     Args:
         power_spectrum (np.ndarray): 2Dのパワースペクトル画像。
@@ -23,11 +23,11 @@ def calculate_radial_profile(power_spectrum):
     #radii:各ピクセルの中心からの距離の2D配列
     radii = np.sqrt((x - center_x)**2 + (y - center_y)**2)
     
-    # 距離を整数に丸めて、各半径のビン（入れ物）として使う
+    # 距離を整数に丸めて、各半径のビンとして使う
     #小数点以下を切り捨て
     radii_int = radii.astype(int)
     # 各半径ビンに含まれるピクセル数を計算，インデックスが半径に該当，値がピクセル数
-
+    #radii_int.ravel():2D配列を1Dに変換
     pixel_counts = np.bincount(radii_int.ravel())
     
     # 各半径ビンにおけるパワーの合計値を計算 (重み付きのbincount)
